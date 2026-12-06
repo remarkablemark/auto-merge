@@ -1,5 +1,5 @@
-name: github-actions-composite-template
-description: GitHub Actions Composite Template
+name: auto-merge
+description: Enables GitHub auto-merge for a pull request.
 author: remarkablemark
 
 inputs:
