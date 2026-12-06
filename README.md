@@ -51,6 +51,16 @@ Auto-merge PR in another repository:
     repository: owner/repo
 ```
 
+Approve and auto-merge PR with squash:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    approve: true
+    merge-method: squash
+```
+
+
 See [action.yml](action.yml)
 
 ## Permissions
@@ -83,6 +93,16 @@ permissions:
 - uses: remarkablemark/auto-merge@v1
   with:
     pull-request: 42
+```
+
+### `approve`
+
+**Optional**: Approve the PR before enabling auto-merge. Defaults to `false`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    approve: true
 ```
 
 ### `token`
