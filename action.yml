@@ -44,5 +44,5 @@ runs:
         REPOSITORY: ${{ inputs.repository }}
 
 branding:
-  icon: activity
-  color: white
+  icon: git-merge
+  color: green
