@@ -105,6 +105,10 @@ permissions:
     approve: true
 ```
 
+> [!NOTE]
+>
+> GitHub doesn't allow users to approve their own pull requests. If the workflow runs under the PR author's account, the approval step will be skipped.
+
 ### `token`
 
 **Optional**: GitHub token. Defaults to `${{ github.token }}`:

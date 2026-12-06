@@ -40,17 +40,22 @@ runs:
           exit 1
         fi
 
-        if [ "$APPROVE" = 'true' ]; then
-          gh pr review --approve "$PULL_REQUEST" --repo "$REPOSITORY"
-        fi
-
         gh pr merge "$PULL_REQUEST" --auto "--$MERGE_METHOD" --repo "$REPOSITORY"
       env:
         GH_TOKEN: ${{ inputs.token }}
         MERGE_METHOD: ${{ inputs.merge-method }}
         PULL_REQUEST: ${{ inputs.pull-request }}
         REPOSITORY: ${{ inputs.repository }}
-        APPROVE: ${{ inputs.approve }}
+
+    - name: Approve PR
+      if: inputs.approve == 'true'
+      continue-on-error: true
+      shell: bash
+      run: gh pr review "$PULL_REQUEST" --approve --repo "$REPOSITORY"
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        PULL_REQUEST: ${{ inputs.pull-request }}
+        REPOSITORY: ${{ inputs.repository }}
 
 branding:
   icon: git-merge
