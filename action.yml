@@ -3,20 +3,37 @@ description: Enables GitHub auto-merge for a pull request.
 author: remarkablemark
 
 inputs:
-  version:
-    description: Version
+  merge-method:
+    description: Merge method (merge, squash, rebase)
     required: false
-    default: 1.2.3
+    default: merge
+  pull-request:
+    description: Pull request number
+    required: false
+    default: ${{ github.event.pull_request.number }}
+  github-token:
+    description: GitHub token
+    required: false
+    default: ${{ github.token }}
 
 runs:
   using: composite
   steps:
-    - name: Print version
+    - name: Enable auto-merge
       shell: bash
       run: |
-        echo "version: $VERSION"
+        case "$MERGE_METHOD" in merge|squash|rebase) ;; *) echo "error: invalid merge-method: $MERGE_METHOD" >&2; exit 1 ;; esac
+        if [ -z "$PULL_REQUEST" ]; then echo "error: pull request number not provided" >&2; exit 1; fi
+        case "$MERGE_METHOD" in
+          merge) FLAG="--merge" ;;
+          squash) FLAG="--squash" ;;
+          rebase) FLAG="--rebase" ;;
+        esac
+        gh pr merge --auto "$FLAG" "$PULL_REQUEST"
       env:
-        VERSION: ${{ inputs.version }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        MERGE_METHOD: ${{ inputs.merge-method }}
+        PULL_REQUEST: ${{ inputs.pull-request }}
 
 branding:
   icon: activity

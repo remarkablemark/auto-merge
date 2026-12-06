@@ -9,10 +9,12 @@
 ## Quick Start
 
 ```yaml
-on: push
+on: pull_request
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     steps:
       - name: Auto-merge PR
         uses: remarkablemark/auto-merge@v1
@@ -20,7 +22,7 @@ jobs:
 
 ## Usage
 
-**Basic:**
+Auto-merge PR:
 
 ```yaml
 - uses: remarkablemark/auto-merge@v1
@@ -28,16 +30,45 @@ jobs:
 
 See [action.yml](action.yml)
 
+## Permissions
+
+This workflow requires the permissions:
+
+```yaml
+permissions:
+  pull-requests: write
+```
+
 ## Inputs
 
-### `version`
+### `merge-method`
 
-**Optional**: The version. Defaults to `1.2.3`:
+**Optional**: The merge method: `merge`, `squash`, or `rebase`. Defaults to `merge`:
 
 ```yaml
 - uses: remarkablemark/auto-merge@v1
   with:
-    version: 1.2.3
+    merge-method: squash
+```
+
+### `pull-request`
+
+**Optional**: The pull request number. Defaults to `${{ github.event.pull_request.number }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    pull-request: 42
+```
+
+### `github-token`
+
+**Optional**: GitHub token. Defaults to `${{ github.token }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    github-token: ${{ secrets.MY_TOKEN }}
 ```
 
 ## License
