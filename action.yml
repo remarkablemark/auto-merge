@@ -11,6 +11,10 @@ inputs:
     description: Pull request number
     required: false
     default: ${{ github.event.pull_request.number }}
+  approve:
+    description: Approve the PR
+    required: false
+    default: false
   token:
     description: GitHub token
     required: false
@@ -36,12 +40,17 @@ runs:
           exit 1
         fi
 
+        if [ "$APPROVE" = 'true' ]; then
+          gh pr review --approve "$PULL_REQUEST" --repo "$REPOSITORY"
+        fi
+
         gh pr merge "$PULL_REQUEST" --auto "--$MERGE_METHOD" --repo "$REPOSITORY"
       env:
         GH_TOKEN: ${{ inputs.token }}
         MERGE_METHOD: ${{ inputs.merge-method }}
         PULL_REQUEST: ${{ inputs.pull-request }}
         REPOSITORY: ${{ inputs.repository }}
+        APPROVE: ${{ inputs.approve }}
 
 branding:
   icon: git-merge
