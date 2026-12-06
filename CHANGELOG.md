@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/remarkablemark/auto-merge/compare/v1.0.0...v1.1.0) (2026-12-06)
+
+
+### Features
+
+* add input to approve PR ([#3](https://github.com/remarkablemark/auto-merge/issues/3)) ([35cc737](https://github.com/remarkablemark/auto-merge/commit/35cc73794f0f9a3cb9aec31fbdb5b405abf23a99))
+
+
+### Bug Fixes
+
+* don't error if approve fails ([#5](https://github.com/remarkablemark/auto-merge/issues/5)) ([145481e](https://github.com/remarkablemark/auto-merge/commit/145481e04c7ed9573bcd572b871d7504213c0bc0))
+
 ## 1.0.0 (2026-12-06)
 
 
