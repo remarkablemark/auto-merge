@@ -11,10 +11,13 @@
 > If you see the error:
 >
 > ```
-> GraphQL: Resource not accessible by integration (enablePullRequestAutoMerge)
+> GraphQL: Resource not accessible by integration
 > ```
 >
-> Enable **Settings** > **General** > **Allow auto-merge**
+> Go to **Settings** and enable:
+>
+> 1. **General** → **Allow auto-merge**
+> 2. **Actions** → **General** → **Workflow permissions** → **Read and write permissions**
 
 ## Quick Start
 
@@ -24,6 +27,7 @@ jobs:
   auto-merge:
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       pull-requests: write
     steps:
       - name: Auto-merge PR
@@ -32,10 +36,19 @@ jobs:
 
 ## Usage
 
-Auto-merge PR:
+Auto-merge PR in current repository:
 
 ```yaml
 - uses: remarkablemark/auto-merge@v1
+```
+
+Auto-merge PR in another repository:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    token: ${{ secrets.PAT }}
+    repository: owner/repo
 ```
 
 See [action.yml](action.yml)
@@ -46,6 +59,7 @@ This workflow requires the permissions:
 
 ```yaml
 permissions:
+  contents: write
   pull-requests: write
 ```
 
