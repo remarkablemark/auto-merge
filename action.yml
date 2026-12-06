@@ -26,14 +26,17 @@ runs:
     - name: Enable auto-merge
       shell: bash
       run: |
-        case "$MERGE_METHOD" in merge|squash|rebase) ;; *) echo "error: invalid merge-method: $MERGE_METHOD" >&2; exit 1 ;; esac
-        if [ -z "$PULL_REQUEST" ]; then echo "error: pull request number not provided" >&2; exit 1; fi
         case "$MERGE_METHOD" in
-          merge) FLAG="--merge" ;;
-          squash) FLAG="--squash" ;;
-          rebase) FLAG="--rebase" ;;
+          merge|squash|rebase) ;;
+          *) echo "error: invalid merge-method: $MERGE_METHOD" >&2; exit 1 ;;
         esac
-        gh pr merge --auto "$FLAG" "$PULL_REQUEST" --repo "$REPOSITORY"
+
+        if [ -z "$PULL_REQUEST" ]; then
+          echo "error: pull request number not provided" >&2
+          exit 1
+        fi
+
+        gh pr merge "$PULL_REQUEST" --auto "--$MERGE_METHOD" --repo "$REPOSITORY"
       env:
         GH_TOKEN: ${{ inputs.token }}
         MERGE_METHOD: ${{ inputs.merge-method }}
