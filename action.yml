@@ -1,4 +1,4 @@
-name: auto-merge
+name: auto-merge-pr
 description: Enables GitHub auto-merge for a pull request.
 author: remarkablemark
 
