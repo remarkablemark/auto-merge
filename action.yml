@@ -15,6 +15,10 @@ inputs:
     description: GitHub token
     required: false
     default: ${{ github.token }}
+  github-repository:
+    description: GitHub repository
+    required: false
+    default: ${{ github.repository }}
 
 runs:
   using: composite
@@ -29,11 +33,12 @@ runs:
           squash) FLAG="--squash" ;;
           rebase) FLAG="--rebase" ;;
         esac
-        gh pr merge --auto "$FLAG" "$PULL_REQUEST"
+        gh pr merge --auto "$FLAG" "$PULL_REQUEST" --repo "$GITHUB_REPOSITORY"
       env:
         GH_TOKEN: ${{ inputs.github-token }}
         MERGE_METHOD: ${{ inputs.merge-method }}
         PULL_REQUEST: ${{ inputs.pull-request }}
+        GITHUB_REPOSITORY: ${{ inputs.github-repository }}
 
 branding:
   icon: activity

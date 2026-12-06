@@ -6,6 +6,16 @@
 
 🔀 Enables GitHub auto-merge for a pull request.
 
+> [!NOTE]
+>
+> If you see the error:
+>
+> ```
+> GraphQL: Resource not accessible by integration (enablePullRequestAutoMerge)
+> ```
+>
+> Enable **Settings** > **General** > **Allow auto-merge**
+
 ## Quick Start
 
 ```yaml
@@ -69,6 +79,16 @@ permissions:
 - uses: remarkablemark/auto-merge@v1
   with:
     github-token: ${{ secrets.MY_TOKEN }}
+```
+
+### `github-repository`
+
+**Optional**: GitHub repository. Defaults to `${{ github.repository }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    github-repository: owner/repo
 ```
 
 ## License
