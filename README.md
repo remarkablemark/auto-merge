@@ -6,13 +6,29 @@
 
 🔀 Enables GitHub auto-merge for a pull request.
 
+> [!NOTE]
+>
+> If you see the error:
+>
+> ```
+> GraphQL: Resource not accessible by integration
+> ```
+>
+> Go to **Settings** and enable:
+>
+> 1. **General** → **Allow auto-merge**
+> 2. **Actions** → **General** → **Workflow permissions** → **Read and write permissions**
+
 ## Quick Start
 
 ```yaml
-on: push
+on: pull_request
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Auto-merge PR
         uses: remarkablemark/auto-merge@v1
@@ -20,24 +36,73 @@ jobs:
 
 ## Usage
 
-**Basic:**
+Auto-merge PR in current repository:
 
 ```yaml
 - uses: remarkablemark/auto-merge@v1
 ```
 
-See [action.yml](action.yml)
-
-## Inputs
-
-### `version`
-
-**Optional**: The version. Defaults to `1.2.3`:
+Auto-merge PR in another repository:
 
 ```yaml
 - uses: remarkablemark/auto-merge@v1
   with:
-    version: 1.2.3
+    token: ${{ secrets.PAT }}
+    repository: owner/repo
+```
+
+See [action.yml](action.yml)
+
+## Permissions
+
+This workflow requires the permissions:
+
+```yaml
+permissions:
+  contents: write
+  pull-requests: write
+```
+
+## Inputs
+
+### `merge-method`
+
+**Optional**: The merge method: `merge`, `squash`, or `rebase`. Defaults to `merge`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    merge-method: squash
+```
+
+### `pull-request`
+
+**Optional**: The pull request number. Defaults to `${{ github.event.pull_request.number }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    pull-request: 42
+```
+
+### `token`
+
+**Optional**: GitHub token. Defaults to `${{ github.token }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    token: ${{ secrets.MY_TOKEN }}
+```
+
+### `repository`
+
+**Optional**: GitHub repository. Defaults to `${{ github.repository }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    repository: owner/repo
 ```
 
 ## License
