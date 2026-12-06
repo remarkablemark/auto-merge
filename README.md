@@ -60,6 +60,27 @@ Approve and auto-merge PR with squash:
     merge-method: squash
 ```
 
+Auto-merge Dependabot PR:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  if: github.actor == 'dependabot[bot]'
+  with:
+    approve: true
+    merge-method: squash
+```
+
+Auto-merge Dependabot PR that matches title:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  if: >-
+    github.actor == 'dependabot[bot]' ||
+    startsWith(github.event.pull_request.title, 'build(deps-dev): bump ')
+  with:
+    approve: true
+    merge-method: squash
+```
 
 See [action.yml](action.yml)
 
