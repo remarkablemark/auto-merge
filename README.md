@@ -71,24 +71,24 @@ permissions:
     pull-request: 42
 ```
 
-### `github-token`
+### `token`
 
 **Optional**: GitHub token. Defaults to `${{ github.token }}`:
 
 ```yaml
 - uses: remarkablemark/auto-merge@v1
   with:
-    github-token: ${{ secrets.MY_TOKEN }}
+    token: ${{ secrets.MY_TOKEN }}
 ```
 
-### `github-repository`
+### `repository`
 
 **Optional**: GitHub repository. Defaults to `${{ github.repository }}`:
 
 ```yaml
 - uses: remarkablemark/auto-merge@v1
   with:
-    github-repository: owner/repo
+    repository: owner/repo
 ```
 
 ## License

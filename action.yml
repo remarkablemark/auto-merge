@@ -11,11 +11,11 @@ inputs:
     description: Pull request number
     required: false
     default: ${{ github.event.pull_request.number }}
-  github-token:
+  token:
     description: GitHub token
     required: false
     default: ${{ github.token }}
-  github-repository:
+  repository:
     description: GitHub repository
     required: false
     default: ${{ github.repository }}
@@ -33,12 +33,12 @@ runs:
           squash) FLAG="--squash" ;;
           rebase) FLAG="--rebase" ;;
         esac
-        gh pr merge --auto "$FLAG" "$PULL_REQUEST" --repo "$GITHUB_REPOSITORY"
+        gh pr merge --auto "$FLAG" "$PULL_REQUEST" --repo "$REPOSITORY"
       env:
-        GH_TOKEN: ${{ inputs.github-token }}
+        GH_TOKEN: ${{ inputs.token }}
         MERGE_METHOD: ${{ inputs.merge-method }}
         PULL_REQUEST: ${{ inputs.pull-request }}
-        GITHUB_REPOSITORY: ${{ inputs.github-repository }}
+        REPOSITORY: ${{ inputs.repository }}
 
 branding:
   icon: activity
