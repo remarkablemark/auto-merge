@@ -4,7 +4,7 @@
 [![test](https://github.com/remarkablemark/auto-merge/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablemark/auto-merge/actions/workflows/test.yml)
 [![lint](https://github.com/remarkablemark/auto-merge/actions/workflows/lint.yml/badge.svg)](https://github.com/remarkablemark/auto-merge/actions/workflows/lint.yml)
 
-🔀 Enables GitHub auto-merge for a pull request.
+🔀 GitHub Action that auto-merges a pull request.
 
 > [!NOTE]
 >
