@@ -14,10 +14,10 @@
 > GraphQL: Resource not accessible by integration
 > ```
 >
-> Go to **Settings** and enable:
+> Enable in **Settings**:
 >
 > 1. **General** → **Allow auto-merge**
-> 2. **Actions** → **General** → **Workflow permissions** → **Read and write permissions** and **Allow GitHub Actions to create and approve pull requests**
+> 2. **Actions** → **General** → **Workflow permissions** → **Read and write permissions** + **Allow GitHub Actions to create and approve pull requests**
 
 ## Quick Start
 
