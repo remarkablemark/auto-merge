@@ -50,12 +50,11 @@ runs:
     - name: Approve PR
       if: inputs.approve == 'true'
       continue-on-error: true
-      shell: bash
-      run: gh pr review "$PULL_REQUEST" --approve --repo "$REPOSITORY"
-      env:
-        GH_TOKEN: ${{ inputs.token }}
-        PULL_REQUEST: ${{ inputs.pull-request }}
-        REPOSITORY: ${{ inputs.repository }}
+      uses: remarkablemark/approve-pr@9acdbf010663e61add32f9f338f8c5f7c954d55c # v1.0.0
+      with:
+        token: ${{ inputs.token }}
+        pull-request: ${{ inputs.pull-request }}
+        repository: ${{ inputs.repository }}
 
 branding:
   icon: git-merge
