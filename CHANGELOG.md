@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/remarkablemark/auto-merge/compare/v1.1.0...v1.1.1) (2026-12-12)
+
+
+### Code Refactoring
+
+* use `approve-pr` ([#6](https://github.com/remarkablemark/auto-merge/issues/6)) ([4804121](https://github.com/remarkablemark/auto-merge/commit/4804121ef4ffb648a6193b59c46ef104184b7f81))
+
 ## [1.1.0](https://github.com/remarkablemark/auto-merge/compare/v1.0.0...v1.1.0) (2026-12-06)
 
 
